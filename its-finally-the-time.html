@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>It's finally the time</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    button {
+      background-color: #ff85c1;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff5cae;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 48px;
+    }
+
+    #page2 {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- page 1: the button -->
+  <div id="page1">
+    <button onclick="showMessage()">It's finally the time</button>
+  </div>
+
+  <!-- page 2: the message (hidden until the button is clicked) -->
+  <div id="page2">
+    <h1>I like you</h1>
+  </div>
+
+  <!--
+    the audio element below points to "song.mp3"
+    put your own audio file in the same folder as this html file
+    and name it song.mp3 (or change the src below to match your filename)
+  -->
+  <audio id="song" src="song.mp3"></audio>
+
+  <script>
+    function showMessage() {
+      // hide page 1, show page 2
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "block";
+
+      // play the audio file
+      document.getElementById("song").play();
+    }
+  </script>
+
+</body>
+</html>
